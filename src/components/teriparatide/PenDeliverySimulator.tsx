@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ShieldOff, Syringe, CalendarClock } from 'lucide-react';
+import { HabitMicroToggle } from '../HabitMicroToggle';
 
 type DeliveryMode = 'pill' | 'pen';
 
@@ -72,6 +73,15 @@ export function PenDeliverySimulator({ scienceMode }: { scienceMode: boolean }) 
                 pre-filled pen, usually for up to 24 months.
               </p>
             </div>
+
+            <HabitMicroToggle
+              accentHex="#0D9488"
+              scienceMode={scienceMode}
+              onSchedulePlain="Each quick daily pulse gives your bone-building cells a predictable 1–3 hour nudge—slowly adding fresh collagen and calcium month after month."
+              onScheduleScience="Daily subcutaneous pulses (20 μg) sustain a positive anabolic window where osteoblast formation markers (P1NP) exceed resorption markers (CTX)."
+              missedPlain="Missing a single day will not undo the bone strength you have built! Take the missed dose later that same day if you remember, or simply continue your usual schedule tomorrow—never take two injections on the same day."
+              missedScience="Trabecular remodeling operates on week-to-month timescales, so one omitted pulse has negligible clinical impact. Take within the same day if remembered; never double-dose, as prolonged exposure shifts signaling toward catabolism."
+            />
           </div>
 
           {/* Right Digestive Breakdown SVG */}

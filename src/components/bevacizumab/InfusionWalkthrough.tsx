@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Clock, Droplets } from 'lucide-react';
+import { HabitMicroToggle } from '../HabitMicroToggle';
 
 export function InfusionWalkthrough({ scienceMode }: { scienceMode: boolean }) {
   const [doseType, setDoseType] = useState<'first' | 'later'>('first');
@@ -74,6 +75,15 @@ export function InfusionWalkthrough({ scienceMode }: { scienceMode: boolean }) {
                 </p>
               </div>
             </div>
+
+            <HabitMicroToggle
+              accentHex="#F97316"
+              scienceMode={scienceMode}
+              onSchedulePlain="Infusions every 2–3 weeks keep a steady patrol of Y-shaped antibodies in your bloodstream, continuously intercepting tumour distress signals."
+              onScheduleScience="Q2w or q3w IV dosing maintains therapeutic trough concentrations above VEGF-A neutralization thresholds thanks to FcRn-mediated ~20-day half-life."
+              missedPlain="Because Bevacizumab stays active in your bloodstream for weeks, a short delay (for travel or a mild cold) leaves strong backup protection circulating. Contact your care team to safely reschedule—they’ll adjust your calendar without rushing a double dose."
+              missedScience="With a ~20-day elimination half-life, steady-state plasma levels decline gradually over days rather than hours. Care teams simply reschedule delayed cycles to align safely with paired regimens or surgical washout windows."
+            />
           </div>
 
           {/* Right Half-Life SVG Chart */}

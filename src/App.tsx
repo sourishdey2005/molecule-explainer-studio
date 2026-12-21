@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { MoleculeId } from './types';
 import { Navbar } from './components/Navbar';
+import { ScaleStrip } from './components/ScaleStrip';
 import { CompareSizesModal } from './components/CompareSizesModal';
+import { TakeawayCard } from './components/TakeawayCard';
 import { HeroSection } from './components/HeroSection';
 import { ConditionSection } from './components/ConditionSection';
 import { DeliverySection } from './components/DeliverySection';
@@ -33,6 +35,11 @@ export default function App() {
         onOpenCompare={() => setCompareOpen(true)}
       />
 
+      <ScaleStrip
+        activeMolecule={activeMolecule}
+        onSelectMolecule={handleSelectMolecule}
+      />
+
       <CompareSizesModal
         open={compareOpen}
         onClose={() => setCompareOpen(false)}
@@ -49,6 +56,15 @@ export default function App() {
             <MechanismSimulator scienceMode={scienceMode} />
             <InsightsSection scienceMode={scienceMode} />
             <OriginFlipCards scienceMode={scienceMode} />
+            <TakeawayCard
+              moleculeName="Omeprazole"
+              drugClass="Small Molecule · PPI"
+              target="H⁺/K⁺ ATPase Proton Pumps"
+              accentHex="#4F46E5"
+              scienceMode={scienceMode}
+              sentencePlain="Omeprazole is a tiny acid-activated pill that sneaks past digestion, wakes up only inside stomach acid cells, and jams the acid pumps shut for 24 hours of calm."
+              sentenceScience="Omeprazole is an enteric-protected small-molecule prodrug that converts into sulfenamide inside parietal cell acid and irreversibly locks H⁺/K⁺ ATPase pumps for ~24 hours."
+            />
             <QuizSection scienceMode={scienceMode} />
           </>
         )}

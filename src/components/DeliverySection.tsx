@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ShieldCheck, ShieldOff, RotateCcw, Clock, ArrowRight } from 'lucide-react';
+import { HabitMicroToggle } from './HabitMicroToggle';
 
 type TestState = 'idle' | 'uncoated' | 'coated';
 
@@ -141,6 +142,15 @@ export function DeliverySection({ scienceMode }: DeliverySectionProps) {
                 up.
               </p>
             </div>
+
+            <HabitMicroToggle
+              accentHex="#4F46E5"
+              scienceMode={scienceMode}
+              onSchedulePlain="Taking it each morning keeps roughly 70–90% of your stomach’s acid pumps gently turned off all day—so food digests comfortably without burning your food pipe."
+              onScheduleScience="Steady once-daily pre-prandial dosing matches peak plasma drug levels with meal-stimulated H⁺/K⁺ ATPase recruitment, sustaining intragastric pH > 4."
+              missedPlain="Don’t panic—because already-locked acid pumps stay off for ~24 hours, skipping one morning rarely causes an instant burn. Just take it as soon as you remember (before a meal), or skip it if it’s nearly time for tomorrow’s dose—never double up."
+              missedScience="Because covalent disulfide binding persists beyond the ~1-hour plasma half-life, a single missed dose causes only partial acid rebound via de novo pump synthesis. Resume the next scheduled dose without doubling."
+            />
           </div>
 
           {/* Right Interactive Beaker SVG Simulation */}
