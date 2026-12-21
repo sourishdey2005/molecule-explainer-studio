@@ -1,0 +1,6 @@
+{
+  "name": "Omeprazole — Interactive Explainer",
+  "description": "An interactive scrollytelling guide explaining the science, smart delivery, and cellular mechanism of action of Omeprazole in plain English.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

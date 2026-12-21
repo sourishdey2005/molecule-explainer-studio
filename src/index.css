@@ -1,0 +1,355 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #FAF9F6;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F3F2EE;
+  --color-ink: #0F172A;
+  --color-ink-muted: #475569;
+  --color-ink-subtle: #64748B;
+  --color-line: #E6E3DC;
+  --color-teal-calm: #0D9488;
+  --color-teal-deep: #0F766E;
+  --color-coral-acid: #F97316;
+  --color-coral-deep: #C2410C;
+  --color-indigo-drug: #4F46E5;
+  --color-indigo-deep: #3730A3;
+}
+
+@layer base {
+  html {
+    background-color: #FAF9F6;
+    color: #0F172A;
+    font-family: var(--font-sans);
+    scroll-padding-top: 4.5rem;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* 3D Flip Card helpers (compositor transform only) */
+.flip-perspective {
+  perspective: 1200px;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+/* Range slider styling */
+input[type="range"].timeline-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: #E2E8F0;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].timeline-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #0F172A;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="range"].timeline-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  background: #4F46E5;
+}
+
+input[type="range"].timeline-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #0F172A;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+/* Custom compositor-only animations for biological SVG diagrams */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes bubble-rise {
+  0% {
+    transform: translateY(0px) scale(0.9);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(-38px) scale(1.12);
+    opacity: 0;
+  }
+}
+
+@keyframes reflux-splash {
+  0% {
+    transform: translateY(18px) scale(0.92);
+    opacity: 0.25;
+  }
+  45% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-64px) scale(1.06);
+    opacity: 0;
+  }
+}
+
+@keyframes blood-drift {
+  0% {
+    transform: translateX(-18px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(260px);
+    opacity: 0;
+  }
+}
+
+@keyframes pellet-drop {
+  0% {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(28px);
+    opacity: 0.15;
+  }
+}
+
+@keyframes pill-splash-drop {
+  0% {
+    transform: translateY(-110px) rotate(-14deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  55% {
+    transform: translateY(0px) rotate(6deg);
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(-12px) rotate(-3deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes dissolve-fade {
+  0% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  45% {
+    transform: scale(1.18) rotate(10deg);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(0.5) rotate(24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes proton-pump-up {
+  0% {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-48px);
+    opacity: 0;
+  }
+}
+
+@keyframes potassium-down {
+  0% {
+    transform: translateY(-34px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+}
+
+@keyframes key-lock-in {
+  0% {
+    transform: translateY(38px) scale(0.92);
+    opacity: 0;
+  }
+  65% {
+    transform: translateY(-4px) scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0px) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes gentle-pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@keyframes wave-shift {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(-10px);
+  }
+}
+
+.anim-float-slow {
+  animation: float-slow 4.2s ease-in-out infinite;
+}
+
+.anim-bubble-rise {
+  animation: bubble-rise 2.4s ease-out infinite;
+}
+
+.anim-reflux-splash {
+  animation: reflux-splash 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.anim-blood-drift {
+  animation: blood-drift 4.2s linear infinite;
+}
+
+.anim-pellet-drop {
+  animation: pellet-drop 2.6s ease-in-out infinite;
+}
+
+.anim-pill-drop {
+  animation: pill-splash-drop 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anim-dissolve {
+  animation: dissolve-fade 2.1s ease-out infinite;
+}
+
+.anim-proton-up {
+  animation: proton-pump-up 2.2s ease-out infinite;
+}
+
+.anim-potassium-down {
+  animation: potassium-down 2.2s ease-in infinite;
+}
+
+.anim-key-lock {
+  animation: key-lock-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gentle-pulse-ring 2.2s ease-out infinite;
+}
+
+.anim-wave-shift {
+  animation: wave-shift 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-float-slow,
+  .anim-bubble-rise,
+  .anim-reflux-splash,
+  .anim-blood-drift,
+  .anim-pellet-drop,
+  .anim-pill-drop,
+  .anim-dissolve,
+  .anim-proton-up,
+  .anim-potassium-down,
+  .anim-key-lock,
+  .anim-ring,
+  .anim-wave-shift {
+    animation: none !important;
+  }
+  .flip-inner {
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
