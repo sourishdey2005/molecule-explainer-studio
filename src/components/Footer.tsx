@@ -1,6 +1,12 @@
 import { ArrowUp, Mail, ExternalLink } from 'lucide-react';
+import { MOLECULES, MoleculeId } from '../types';
 
-export function Footer() {
+interface FooterProps {
+  activeMolecule: MoleculeId;
+  onSelectMolecule: (id: MoleculeId) => void;
+}
+
+export function Footer({ activeMolecule, onSelectMolecule }: FooterProps) {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -11,17 +17,34 @@ export function Footer() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-10 border-b border-[#E6E3DC]">
           <div className="max-w-xl">
             <p className="text-xs font-medium text-[#4F46E5] mb-2">
-              The takeaway
+              Studio 5b · Three-molecule series
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#0F172A]">
-              One acid-activated molecule. Twenty-four hours of calm.
+              From a pebble to a bicycle to a cargo ship.
             </h2>
             <p className="mt-3 text-sm text-[#475569] leading-relaxed">
-              Protected by an enteric polymer coat, converted into its active
-              sulfenamide only inside parietal cell acid, and covalently locked
-              onto H⁺/K⁺ ATPase pumps—Omeprazole remains one of the smartest
-              targeted drug delivery stories in modern medicine.
+              Explore all three landmark medicines—Omeprazole (small molecule),
+              Teriparatide (peptide), and Bevacizumab (monoclonal antibody)—and
+              see how molecular size shapes delivery and cellular action.
             </p>
+
+            {/* Quick molecule jump links */}
+            <div className="mt-5 flex flex-wrap gap-2">
+              {MOLECULES.map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => onSelectMolecule(m.id)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
+                    activeMolecule === m.id
+                      ? 'bg-[#0F172A] text-white border-[#0F172A]'
+                      : 'bg-white text-[#475569] border-[#E6E3DC] hover:text-[#0F172A]'
+                  }`}
+                >
+                  {m.index}. {m.name}
+                </button>
+              ))}
+            </div>
           </div>
 
           <button
@@ -62,13 +85,12 @@ export function Footer() {
 
         <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#64748B]">
           <p className="max-w-2xl leading-relaxed">
-            Created for educational purposes only. This interactive explainer
-            simplifies pharmacology for general learning and is not medical
-            advice—always consult a qualified healthcare professional before
-            starting, stopping, or changing any medication.
+            Created for educational purposes only. Covering Omeprazole,
+            Teriparatide, and Bevacizumab—always consult a qualified healthcare
+            professional before starting, stopping, or changing any medication.
           </p>
           <p className="font-mono whitespace-nowrap shrink-0">
-            C₁₇H₁₉N₃O₃S · 345.4 g/mol
+            345 Da · 4.1 kDa · 149 kDa
           </p>
         </div>
       </div>

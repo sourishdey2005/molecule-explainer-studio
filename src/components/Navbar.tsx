@@ -1,18 +1,23 @@
 import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Scale } from 'lucide-react';
+import { MOLECULES, MoleculeId } from '../types';
 
-const NAV_LINKS = [
-  { id: 'overview', label: 'The Molecule' },
-  { id: 'problem', label: 'The Problem' },
-  { id: 'delivery', label: 'Smart Delivery' },
-  { id: 'mechanism', label: 'How It Works' },
-  { id: 'comparison', label: 'Comparison' },
-  { id: 'quiz', label: 'Quick Quiz' },
-];
+interface NavbarProps {
+  activeMolecule: MoleculeId;
+  onSelectMolecule: (id: MoleculeId) => void;
+  scienceMode: boolean;
+  onToggleScienceMode: (next: boolean) => void;
+  onOpenCompare: () => void;
+}
 
-export function Navbar() {
+export function Navbar({
+  activeMolecule,
+  onSelectMolecule,
+  scienceMode,
+  onToggleScienceMode,
+  onOpenCompare,
+}: NavbarProps) {
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [activeSection, setActiveSection] = useState('overview');
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -23,19 +28,6 @@ export function Navbar() {
       const progress =
         docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
       setScrollProgress(progress);
-
-      const offsets = NAV_LINKS.map((link) => {
-        const el = document.getElementById(link.id);
-        if (!el) return { id: link.id, top: Infinity };
-        return {
-          id: link.id,
-          top: Math.abs(el.getBoundingClientRect().top - 120),
-        };
-      });
-      offsets.sort((a, b) => a.top - b.top);
-      if (offsets[0]) {
-        setActiveSection(offsets[0].id);
-      }
     };
 
     handleScroll();
@@ -45,132 +37,205 @@ export function Navbar() {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleScroll);
     };
-  }, []);
+  }, [activeMolecule]);
 
-  const scrollToSection = (id: string) => {
+  const activeMeta =
+    MOLECULES.find((m) => m.id === activeMolecule) ?? MOLECULES[0];
+
+  const handleSwitch = (id: MoleculeId) => {
     setMobileOpen(false);
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    onSelectMolecule(id);
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-[#FAF9F6]/85 backdrop-blur-md border-b border-[#E6E3DC]">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4 lg:gap-8">
-        {/* Zone 1: Single text wordmark */}
+    <header className="sticky top-0 z-50 bg-[#FAF9F6]/88 backdrop-blur-md border-b border-[#E6E3DC]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4 lg:gap-6">
+        {/* Zone 1: Wordmark */}
         <a
-          href="#overview"
+          href="#top"
           onClick={(e) => {
             e.preventDefault();
-            scrollToSection('overview');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className="font-display text-lg font-bold tracking-tight text-[#0F172A] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4F46E5] rounded-sm"
+          className="font-display text-base sm:text-lg font-bold tracking-tight text-[#0F172A] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4F46E5] rounded-sm"
         >
-          Omeprazole
+          Molecular Guide
         </a>
 
-        {/* Zone 2: Clean single-line anchor links */}
+        {/* Zone 2: Sleek Molecule Switcher Tabs */}
         <nav
-          aria-label="Section navigation"
-          className="hidden lg:flex items-center gap-6"
+          aria-label="Molecule selector"
+          className="hidden lg:flex items-center p-1 rounded-xl bg-[#ECEAE4] border border-[#E2DFD7] shrink-0"
         >
-          {NAV_LINKS.map((link) => {
-            const isActive = activeSection === link.id;
+          {MOLECULES.map((m) => {
+            const selected = m.id === activeMolecule;
             return (
-              <a
-                key={link.id}
-                href={`#${link.id}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection(link.id);
-                }}
-                className={`relative py-1 text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4F46E5] rounded-sm ${
-                  isActive
-                    ? 'text-[#0F172A]'
+              <button
+                key={m.id}
+                type="button"
+                aria-current={selected ? 'page' : undefined}
+                onClick={() => handleSwitch(m.id)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#4F46E5] ${
+                  selected
+                    ? 'bg-white text-[#0F172A] shadow-xs'
                     : 'text-[#64748B] hover:text-[#0F172A]'
                 }`}
               >
-                {link.label}
                 <span
-                  aria-hidden="true"
-                  className={`block h-[2px] mt-0.5 rounded-full bg-[#4F46E5] transition-all duration-200 ${
-                    isActive ? 'w-full opacity-100' : 'w-0 opacity-0'
-                  }`}
-                />
-              </a>
+                  className="font-mono mr-1.5 font-semibold"
+                  style={{ color: selected ? m.accentHex : undefined }}
+                >
+                  {m.index}.
+                </span>
+                {m.name}
+                <span className="hidden xl:inline text-[11px] font-normal text-[#64748B] ml-1">
+                  ({m.category})
+                </span>
+              </button>
             );
           })}
         </nav>
 
-        {/* Zone 3: Single primary action */}
+        {/* Zone 3: Compare Sizes + Plain/Science Mode Toggle */}
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
-            onClick={() => scrollToSection('quiz')}
-            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-medium text-white bg-[#4F46E5] hover:bg-[#3730A3] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F46E5]"
+            onClick={onOpenCompare}
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E6E3DC] bg-white hover:bg-[#F3F2EE] text-xs font-medium text-[#0F172A] whitespace-nowrap transition-colors cursor-pointer"
           >
-            Take Quiz
+            <Scale className="w-3.5 h-3.5 text-[#4F46E5]" />
+            Compare Sizes
           </button>
+
+          <div
+            role="group"
+            aria-label="Reading depth"
+            className="hidden md:inline-flex items-center p-1 rounded-lg bg-[#ECEAE4] border border-[#E2DFD7]"
+          >
+            <button
+              type="button"
+              aria-pressed={!scienceMode}
+              onClick={() => onToggleScienceMode(false)}
+              className={`px-2 py-1 rounded-md text-[11px] font-medium whitespace-nowrap transition-all cursor-pointer ${
+                !scienceMode
+                  ? 'bg-white text-[#0F172A] shadow-xs'
+                  : 'text-[#64748B] hover:text-[#0F172A]'
+              }`}
+            >
+              Plain
+            </button>
+            <button
+              type="button"
+              aria-pressed={scienceMode}
+              onClick={() => onToggleScienceMode(true)}
+              className={`px-2 py-1 rounded-md text-[11px] font-medium whitespace-nowrap transition-all cursor-pointer ${
+                scienceMode
+                  ? 'bg-[#0F172A] text-white shadow-xs'
+                  : 'text-[#64748B] hover:text-[#0F172A]'
+              }`}
+            >
+              Science
+            </button>
+          </div>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={
-              mobileOpen ? 'Close navigation menu' : 'Open navigation menu'
-            }
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
-            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-[#0F172A] hover:bg-[#F3F2EE] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#4F46E5]"
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-[#0F172A] hover:bg-[#F3F2EE] transition-colors cursor-pointer"
           >
-            {mobileOpen ? (
-              <X className="w-5 h-5" />
-            ) : (
-              <Menu className="w-5 h-5" />
-            )}
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
-      {/* Live scroll progress indicator */}
+      {/* Live Scroll Progress Bar colored by active molecule */}
       <div
         aria-hidden="true"
         className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-transparent overflow-hidden"
       >
         <div
-          className="h-full bg-gradient-to-r from-[#0D9488] via-[#4F46E5] to-[#F97316] transition-[width] duration-100 ease-out"
-          style={{ width: `${scrollProgress}%` }}
+          className="h-full transition-[width] duration-100 ease-out"
+          style={{
+            width: `${scrollProgress}%`,
+            backgroundColor: activeMeta.accentHex,
+          }}
         />
       </div>
 
-      {/* Mobile navigation drawer */}
+      {/* Mobile Drawer */}
       {mobileOpen && (
-        <nav
-          aria-label="Mobile section navigation"
-          className="lg:hidden border-t border-[#E6E3DC] bg-[#FAF9F6] px-5 py-4"
-        >
-          <div className="flex flex-col gap-1">
-            {NAV_LINKS.map((link) => {
-              const isActive = activeSection === link.id;
+        <div className="lg:hidden border-t border-[#E6E3DC] bg-[#FAF9F6] px-4 py-4 space-y-4">
+          <div className="space-y-1.5">
+            <p className="text-[11px] font-medium text-[#64748B] px-1">
+              Switch molecule
+            </p>
+            {MOLECULES.map((m) => {
+              const selected = m.id === activeMolecule;
               return (
-                <a
-                  key={link.id}
-                  href={`#${link.id}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection(link.id);
-                  }}
-                  className={`px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                    isActive
-                      ? 'bg-[#4F46E5]/10 text-[#3730A3]'
-                      : 'text-[#475569] hover:bg-[#F3F2EE] hover:text-[#0F172A]'
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => handleSwitch(m.id)}
+                  className={`w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium flex items-center justify-between transition-colors ${
+                    selected
+                      ? 'bg-white border border-[#E6E3DC] text-[#0F172A]'
+                      : 'text-[#475569] hover:bg-[#F3F2EE]'
                   }`}
                 >
-                  {link.label}
-                </a>
+                  <span>
+                    <span
+                      className="font-mono mr-2 font-semibold"
+                      style={{ color: m.accentHex }}
+                    >
+                      {m.index}.
+                    </span>
+                    {m.name} ({m.category})
+                  </span>
+                  <span className="font-mono text-xs text-[#64748B]">
+                    {m.weightLabel}
+                  </span>
+                </button>
               );
             })}
           </div>
-        </nav>
+
+          <div className="flex items-center justify-between gap-3 pt-3 border-t border-[#E6E3DC]">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenCompare();
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#E6E3DC] bg-white text-xs font-medium text-[#0F172A]"
+            >
+              <Scale className="w-3.5 h-3.5 text-[#4F46E5]" />
+              Compare Sizes
+            </button>
+
+            <div className="inline-flex p-1 rounded-lg bg-[#ECEAE4]">
+              <button
+                type="button"
+                onClick={() => onToggleScienceMode(false)}
+                className={`px-2.5 py-1 rounded-md text-xs font-medium ${
+                  !scienceMode ? 'bg-white text-[#0F172A] shadow-xs' : 'text-[#64748B]'
+                }`}
+              >
+                Plain
+              </button>
+              <button
+                type="button"
+                onClick={() => onToggleScienceMode(true)}
+                className={`px-2.5 py-1 rounded-md text-xs font-medium ${
+                  scienceMode ? 'bg-[#0F172A] text-white shadow-xs' : 'text-[#64748B]'
+                }`}
+              >
+                Science
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </header>
   );
